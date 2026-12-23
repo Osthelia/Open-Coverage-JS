@@ -6,12 +6,12 @@
   "author": "Osthelia",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Osthelia/open-coverage-js.git"
+    "url": "git+https://github.com/Osthelia/Open-Coverage-JS.git"
   },
   "bugs": {
-    "url": "https://github.com/Osthelia/open-coverage-js/issues"
+    "url": "https://github.com/Osthelia/Open-Coverage-JS/issues"
   },
-  "homepage": "https://github.com/Osthelia/open-coverage-js#readme",
+  "homepage": "https://github.com/Osthelia/Open-Coverage-JS#readme",
   "type": "module",
   "files": [
     "dist",

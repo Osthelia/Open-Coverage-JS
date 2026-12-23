@@ -78,7 +78,7 @@ await deliverEvent({ origin, key, eventsUrl, event, allowLocalhost: true });
 1. Update `version` in `package.json` and `CHANGELOG.md`.
 2. Publish a GitHub release tagged `vX.Y.Z`. The `Publish` workflow checks and publishes the package to npmjs.org.
 
-The workflow holds no token: the package trusts it (**Trusted publishing** in the package settings on npmjs.com, repository `Osthelia/open-coverage-js`, workflow `publish.yml`, with `npm publish` allowed).
+The workflow holds no token: the package trusts it (**Trusted publishing** in the package settings on npmjs.com, repository `Osthelia/Open-Coverage-JS`, workflow `publish.yml`, with `npm publish` allowed).
 
 ### First release only
 
