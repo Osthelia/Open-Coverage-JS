@@ -106,6 +106,17 @@ test("keeps the last document while its origin cannot be read", async () => {
   await assert.rejects(documents.get(PLATFORM, "p1", start + 25 * 3600_000));
 });
 
+test("does not read an unreachable origin again at every unknown key", async () => {
+  const seen: string[] = [];
+  const map: Record<string, unknown> = { [PLATFORM]: platformDocument };
+  const documents = documentsOf(map, seen);
+  const start = Date.now();
+  await documents.get(PLATFORM, "p1", start);
+  delete map[PLATFORM];
+  for (const later of [0, 1000, 2000]) await documents.get(PLATFORM, "unknown", start + 2 * 3600_000 + later);
+  assert.equal(seen.length, 2);
+});
+
 test("asks to call again later when the document of a sender cannot be read", async () => {
   const result = await verifyRequest(call(`${SITE}/api/links`, "{}"), { documents: documentsOf({}), isAllowed: () => true });
   assert.deepEqual(result, { ok: false, status: 503, error: "maintenance" });

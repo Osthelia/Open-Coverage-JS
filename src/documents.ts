@@ -22,7 +22,9 @@ export function isOrigin(value: string, allowLocalhost = false): boolean {
 
 interface Entry {
   document: Promise<Discovery>;
-  readAt: number;
+  // Last attempt, and when the next one is due
+  triedAt: number;
+  expiresAt: number;
   // Last successful read, kept while a later one fails
   good?: { document: Discovery; at: number };
 }
@@ -41,9 +43,9 @@ export class Documents {
   // With `keyId`, the document is read again when it does not list that key
   async get(origin: string, keyId?: string, now = Date.now()): Promise<Discovery> {
     let entry = this.entries.get(origin);
-    if (!entry || now - entry.readAt > TTL_MS) entry = this.read(origin, now);
+    if (!entry || now > entry.expiresAt) entry = this.read(origin, now);
     const document = await entry.document;
-    if (keyId === undefined || document.keys.some((k) => k.id === keyId) || now - entry.readAt < REFRESH_MS) return document;
+    if (keyId === undefined || document.keys.some((k) => k.id === keyId) || now - entry.triedAt < REFRESH_MS) return document;
     return this.read(origin, now).document;
   }
 
@@ -51,14 +53,14 @@ export class Documents {
   // than a day ago: a short outage of a party must not make its signatures fail.
   private read(origin: string, now: number): Entry {
     const previous = this.entries.get(origin)?.good;
-    const entry: Entry = { document: Promise.resolve(undefined as never), readAt: now, good: previous };
+    const entry: Entry = { document: Promise.resolve(undefined as never), triedAt: now, expiresAt: now + TTL_MS, good: previous };
     entry.document = this.fetch(origin).then(
       (document) => {
         entry.good = { document, at: now };
         return document;
       },
       (error) => {
-        entry.readAt = now - TTL_MS + REFRESH_MS;
+        entry.expiresAt = now + REFRESH_MS;
         if (entry.good && now - entry.good.at < STALE_MS) return entry.good.document;
         throw error;
       },
