@@ -1,0 +1,2 @@
+# LF everywhere, Windows checkouts included, so the format check gives the same result on every machine
+* text=auto eol=lf

@@ -1,0 +1,60 @@
+{
+  "name": "@osthelia/open-coverage",
+  "version": "0.1.0",
+  "description": "Open Coverage: connect tournament sites and coverage platforms",
+  "license": "MIT",
+  "author": "Osthelia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Osthelia/open-coverage-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Osthelia/open-coverage-js/issues"
+  },
+  "homepage": "https://github.com/Osthelia/open-coverage-js#readme",
+  "type": "module",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./bracket-engine": {
+      "types": "./dist/bracket-engine.d.ts",
+      "default": "./dist/bracket-engine.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "lint": "eslint . --fix && prettier . --write",
+    "lint:check": "eslint . --max-warnings=0 && prettier . --check",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "check": "npm run lint:check && npm run typecheck && npm test && npm run build",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
